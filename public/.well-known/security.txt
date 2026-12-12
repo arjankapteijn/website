@@ -1,4 +1,7 @@
 Contact: mailto:info@arjankapteijn.nl
 Expires: 2027-06-01T00:00:00.000Z
 Preferred-Languages: nl, en
+Canonical: https://arjankapteijn.nl/.well-known/security.txt
 Canonical: https://www.arjankapteijn.nl/.well-known/security.txt
+Canonical: https://arjankapteijn.com/.well-known/security.txt
+Canonical: https://www.arjankapteijn.com/.well-known/security.txt
