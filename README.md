@@ -144,6 +144,11 @@ container. Lokaal de productieversie testen: `npm run build && npm start`
 NPM stuurt `X-Forwarded-For` standaard mee, zodat de prompt en de
 Signal-melding het echte bezoekers-IP zien.
 
+`public/.well-known/security.txt` wordt op alle vier de hostnamen
+geserveerd. Elke hostnaam moet daarom een eigen `Canonical`-regel hebben,
+anders keurt internet.nl het bestand af. Komt er een hostnaam bij, voeg
+die dan ook toe. Zet `Expires` op tijd vooruit (maximaal een jaar).
+
 ### Versies / releases
 
 **Releasen = gewoon pushen naar `main`.** De `docker-publish.yml`-workflow
