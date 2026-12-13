@@ -148,6 +148,9 @@ Signal-melding het echte bezoekers-IP zien.
 geserveerd. Elke hostnaam moet daarom een eigen `Canonical`-regel hebben,
 anders keurt internet.nl het bestand af. Komt er een hostnaam bij, voeg
 die dan ook toe. Zet `Expires` op tijd vooruit (maximaal een jaar).
+Het `Contact`-veld verwijst naar GitHub Private Vulnerability Reporting
+(geen e-mailadres, zodat het niet bij scrapers belandt). Dat werkt alleen
+zolang die functie in de repo-instellingen aan staat.
 
 ### Versies / releases
 

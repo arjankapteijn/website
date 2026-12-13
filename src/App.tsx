@@ -152,7 +152,6 @@ export default function App() {
         <p>{renderMarkdownLinks(t.bio.join(' '))}</p>
         <a href={profile.linkedin}>LinkedIn - {profile.name}</a>
         <a href={profile.devnull}>/dev/null - {profile.name}</a>
-        <a href={`mailto:${profile.email}`}>E-mail - {profile.name}</a>
       </main>
     </>
   )
