@@ -1,4 +1,4 @@
-import { emailEndpoint, profile } from '../config'
+import { emailEndpoint } from '../config'
 
 export interface EmailDraft {
   subject: string
@@ -8,8 +8,8 @@ export interface EmailDraft {
 
 /**
  * Verstuur de e-mail via de server (SMTP2GO). Geeft true terug bij succes.
- * Bij false valt de terminal terug op een mailto-link, zodat de
- * functionaliteit ook op statische hosting blijft werken.
+ * Bij false toont de terminal een foutmelding; er is bewust geen
+ * mailto-terugval, zodat het ontvangstadres niet in de bundle staat.
  */
 export async function sendEmail(draft: EmailDraft, lang: string): Promise<boolean> {
   try {
@@ -22,8 +22,4 @@ export async function sendEmail(draft: EmailDraft, lang: string): Promise<boolea
   } catch {
     return false
   }
-}
-
-export function mailtoUrl(draft: EmailDraft): string {
-  return `mailto:${profile.email}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`
 }

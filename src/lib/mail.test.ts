@@ -1,15 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { mailtoUrl, sendEmail } from './mail'
-import { profile } from '../config'
-
-describe('mailtoUrl', () => {
-  it('bouwt een correct ge-encodeerde mailto-link', () => {
-    const url = mailtoUrl({ subject: 'Hallo & tot ziens', body: 'Regel 1\nRegel 2' })
-    expect(url.startsWith(`mailto:${profile.email}?`)).toBe(true)
-    expect(url).toContain('subject=Hallo%20%26%20tot%20ziens')
-    expect(url).toContain('body=Regel%201%0ARegel%202')
-  })
-})
+import { sendEmail } from './mail'
 
 describe('sendEmail', () => {
   it('geeft true terug als het endpoint de mail accepteert', async () => {

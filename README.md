@@ -29,7 +29,7 @@ an interactive terminal. Dutch on `.nl`, English on `.com`.*
 | 3D | [Three.js](https://threejs.org) via [@react-three/fiber](https://github.com/pmndrs/react-three-fiber) + [@react-three/drei](https://github.com/pmndrs/drei) |
 | Terminal op het scherm | drei `<Html transform occlude>` + eigen React-component |
 | Live ISS-data | [wheretheiss.at API](https://wheretheiss.at/w/developer) (satelliet 25544, geen key nodig) |
-| E-mail | server-side via [SMTP2GO](https://www.smtp2go.com) (`server/smtp.js`, zero-dependency); fallback `mailto:` |
+| E-mail | server-side via [SMTP2GO](https://www.smtp2go.com) (`server/smtp.js`, zero-dependency); ontvangstadres alleen server-side |
 | Scheepslogboek | getypte commando's als Signal-push via [signal-cli-rest-api](https://github.com/bbernhard/signal-cli-rest-api) (`server/signal.js`), met grove herkomst per IP via [ip-api.com](https://ip-api.com) (`server/geo.js`) |
 | IP-lookup | [api64.ipify.org](https://www.ipify.org) (client-side, eenmalig per sessie) - haalt het publieke IP van de bezoeker op voor de terminalprompt en het scheepslogboek |
 | Zonnepanelen | live vermogen van de echte zonnepanelen via de [SolarEdge Monitoring API V2](https://api-docs.solaredge.com) (`server/solar.js` → `/api/solar`, gecachet; al tijdens het 3D-laden opgehaald), getoond als accuicoontje in de menubalk; klikbaar voor uitgebreide dagoverzicht-modal |
@@ -75,8 +75,9 @@ npm run preview  # test de productiebuild lokaal
 
 ## Personaliseren
 
-- **Identiteit & links** - `src/config.ts` (naam, e-mail, LinkedIn, GitHub,
-  /dev/null, foto-pad).
+- **Identiteit & links** - `src/config.ts` (naam, LinkedIn, GitHub,
+  /dev/null, foto-pad). Het e-mailadres staat bewust niet in de
+  frontend-code: alleen server-side in `MAIL_TO`.
 - **Teksten per taal** - `src/i18n.ts` (bio, titel, skills, alle UI- en
   terminalteksten; de TODO-markers wachten op echte content).
 - **Foto** - `public/photo.webp` (vierkant, 800×800).
@@ -148,6 +149,9 @@ Signal-melding het echte bezoekers-IP zien.
 geserveerd. Elke hostnaam moet daarom een eigen `Canonical`-regel hebben,
 anders keurt internet.nl het bestand af. Komt er een hostnaam bij, voeg
 die dan ook toe. Zet `Expires` op tijd vooruit (maximaal een jaar).
+Het `Contact`-veld verwijst naar GitHub Private Vulnerability Reporting
+(geen e-mailadres, zodat het niet bij scrapers belandt). Dat werkt alleen
+zolang die functie in de repo-instellingen aan staat.
 
 ### Versies / releases
 
@@ -207,8 +211,11 @@ de mail via SMTP2GO (impliciete TLS, poort 465) naar `MAIL_TO`. Het
 optionele antwoordadres van de bezoeker komt in de `Reply-To`-header,
 dus beantwoorden werkt gewoon vanuit je mailprogramma. Configuratie via
 `.env` (zie [.env.example](.env.example)); max. 4 mails per minuut per
-IP. Zonder SMTP-configuratie (of op statische hosting) valt de terminal
-automatisch terug op een `mailto:`-link.
+IP. Het ontvangstadres staat alleen in `MAIL_TO` en komt niet in de
+JS-bundle of de terminaltekst (die toont alleen de naam). Zonder
+SMTP-configuratie (of op statische hosting) toont de terminal een
+foutmelding met een verwijzing naar LinkedIn; er is bewust geen
+`mailto:`-terugval.
 
 **Let op:** het `MAIL_FROM`-domein moet in SMTP2GO als sender domain
 geverifieerd zijn, en commit `.env` nooit (staat in `.gitignore`).
