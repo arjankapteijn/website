@@ -4,10 +4,6 @@
 export const profile = {
   name: 'Arjan Kapteijn',
 
-  // Let op: een mailto-adres op een publieke site kan door
-  // spam-scrapers worden opgepikt.
-  email: 'info@arjankapteijn.nl',
-
   linkedin: 'https://www.linkedin.com/in/arjankapteijn/',
   github: 'https://github.com/arjankapteijn/website',
   devnull: 'https://dev-null.sh/@arjankapteijn',
@@ -16,8 +12,9 @@ export const profile = {
 }
 
 // E-mail wordt server-side verstuurd via SMTP2GO (zie server/server.js);
-// als dat endpoint niet bestaat (bijv. statische hosting) valt de
-// terminal terug op een mailto-link.
+// het ontvangstadres staat alleen server-side (MAIL_TO), zodat het niet in
+// de JS-bundle belandt. Faalt het endpoint, dan toont de terminal een
+// foutmelding.
 export const emailEndpoint = '/api/email'
 
 // ─── Scheepslogboek ─────────────────────────────────────────────────────

@@ -4,7 +4,7 @@ import { strings, type Lang, type TermLine } from '../i18n'
 import { fetchIss } from '../hooks/useIss'
 import { useHostStats } from '../hooks/useHostStats'
 import { logCommand, shortIp, useIp } from '../lib/log'
-import { mailtoUrl, sendEmail } from '../lib/mail'
+import { sendEmail } from '../lib/mail'
 import { renderMarkdownLinks } from '../lib/markdown'
 import { formatUptime } from '../lib/format'
 
@@ -137,7 +137,7 @@ export default function Terminal({ lang, setLang, onOpenPhoto }: TerminalProps) 
       setEmailStep('confirm')
       print(
         { text: '' },
-        { text: `  ${t.emailTo}:      ${profile.email}` },
+        { text: `  ${t.emailTo}:      ${profile.name}` },
         { text: `  ${t.emailSubject}: ${emailDraft.current.subject}` },
         { text: `  ${t.emailBody}:    ${emailDraft.current.body}` },
         ...(value ? [{ text: `  Reply-to:  ${value}` }] : []),
@@ -155,9 +155,9 @@ export default function Terminal({ lang, setLang, onOpenPhoto }: TerminalProps) 
           if (ok) {
             print({ text: t.emailSent, cls: 'ok' }, { text: '' })
           } else {
-            // statische hosting of SMTP-storing: val terug op mailto
-            print({ text: t.emailFallback, cls: 'warn' }, { text: '' })
-            window.location.href = mailtoUrl(draft)
+            // statische hosting of SMTP-storing: geen mailto-terugval,
+            // want dan zou het adres in de bundle moeten staan
+            print({ text: t.emailFailed, cls: 'warn' }, { text: '' })
           }
         })
       } else {
@@ -173,7 +173,7 @@ export default function Terminal({ lang, setLang, onOpenPhoto }: TerminalProps) 
       return
     }
     print(
-      { text: `${t.emailIntro} ${profile.email}`, cls: 'accent' },
+      { text: `${t.emailIntro} ${profile.name}`, cls: 'accent' },
       { text: t.emailSubjectAsk, cls: 'dim' },
     )
     setEmailStep('subject')
